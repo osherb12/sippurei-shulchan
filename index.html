@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>סיפורי שולחן</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="סיפורי שולחן | עריכת שולחנות בוטיק. כשלכל שולחן יש סיפור משלו.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&family=Frank+Ruhl+Libre:wght@300;400;500&family=IBM+Plex+Sans+Hebrew:wght@300;400;500;600;700&display=swap">
+<style>
+/* Layout: a storybook in motion. Animated cover with a fan of arched photos, a foreword that lights up word by word,
+   nine chapters (פרק א׳–ט׳) with oversized ghost letters and parallax photo wipes, an album wall, and a dark closing invitation. */
+:root{
+  --paper:#fffaf4;
+  --paper-2:#fdeee3;
+  --ink:#46281e;
+  --ink-soft:#7a5545;
+  --rose:#c2553a;
+  --gold:#b07d25;
+  --line:#f1dccb;
+  --ghost:#fde8d9;
+  --glow:rgba(255,168,112,.5);
+  --night:#fde4d5;
+  --night-2:#fbd9c6;
+  --night-fg:#46281e;
+  --night-accent:#c2553a;
+  --card:#ffffff;
+  color-scheme:light;
+  --wa:#1f8a55;
+  --f-display:"Bellefair","Frank Ruhl Libre","David Libre","Times New Roman",serif;
+  --f-accent:"Frank Ruhl Libre","David Libre","Times New Roman",serif;
+  --f-body:"IBM Plex Sans Hebrew","Assistant","Heebo","Arial Hebrew",Arial,sans-serif;
+  --step-0:clamp(1rem,.96rem + .2vw,1.1rem);
+  --step-1:clamp(1.2rem,1.1rem + .5vw,1.45rem);
+  --step-2:clamp(1.7rem,1.3rem + 1.4vw,2.6rem);
+  --step-3:clamp(2.4rem,1.6rem + 3.4vw,4.6rem);
+  --step-4:clamp(3.4rem,2rem + 7vw,8.6rem);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:var(--step-0);line-height:1.75;direction:rtl;text-align:right;overflow-x:hidden}
+.wrap{max-width:1200px;margin-inline:auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);font-weight:300;line-height:1.08;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.eyebrow{font-size:.8rem;letter-spacing:.22em;color:var(--gold);font-weight:600}
+::selection{background:var(--rose);color:#fff}
+
+/* scroll progress */
+.progress{position:fixed;top:env(safe-area-inset-top,0px);inset-inline:0;height:2px;background:var(--gold);transform-origin:right;transform:scaleX(0);z-index:30}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 24px;border-radius:999px;font-weight:600;text-decoration:none;font-size:.95rem;border:1px solid var(--rose);background:var(--rose);color:#fff;cursor:pointer;font-family:inherit;position:relative;overflow:hidden;isolation:isolate;transition:color .4s var(--ease),border-color .4s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1;border-radius:inherit}
+.btn:hover::before{transform:translateY(0)}
+.btn:hover{border-color:var(--ink);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn .arr{display:inline-block;transition:transform .4s var(--ease)}
+.btn:hover .arr{transform:translateX(-4px)}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--paper) 0%,#fff1e6 100%);position:relative;padding-block:clamp(28px,5vw,60px) clamp(70px,9vw,120px);overflow:hidden}
+.hero::before{content:"";position:absolute;width:70vmax;height:70vmax;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 62%);top:-20vmax;left:-18vmax;animation:breathe 9s ease-in-out infinite;pointer-events:none}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.12);opacity:.6}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:center}
+.hero-text{display:grid;gap:24px;min-width:0}
+.medal{width:96px;height:96px;border-radius:50%;object-fit:cover;border:1px solid var(--line);box-shadow:0 0 0 6px var(--paper),0 0 0 7px var(--line)}
+.hero h1{font-size:var(--step-4);font-weight:300;letter-spacing:-.01em;line-height:.98}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.hero h1 .w>span{display:inline-block}
+.hero .tag{font-family:var(--f-accent);font-size:var(--step-2);color:var(--rose);font-weight:300}
+.hero .lead{color:var(--ink-soft);max-width:38ch;font-size:var(--step-1);line-height:1.6}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.fan{position:relative;height:clamp(380px,44vw,600px);min-width:0}
+.fan figure{position:absolute;margin:0;width:56%;aspect-ratio:3/4.4;border-radius:999px 999px 14px 14px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(90,45,20,.5);top:50%;left:50%;transform:translate(-50%,-50%)}
+.fan img{width:100%;height:100%;object-fit:cover;display:block}
+.fan .f1{transform:translate(-112%,-44%) rotate(-9deg);z-index:1}
+.fan .f2{transform:translate(-50%,-54%);z-index:3}
+.fan .f3{transform:translate(12%,-44%) rotate(9deg);z-index:2}
+.scroll-cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;font-size:.75rem;letter-spacing:.2em;color:var(--ink-soft)}
+.scroll-cue i{width:1px;height:44px;background:linear-gradient(var(--gold),transparent);animation:drip 2.2s var(--ease) infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .fan{order:-1;height:clamp(340px,92vw,470px)}
+  .fan figure{width:52%}
+  .hero h1{font-size:clamp(3rem,15vw,5rem)}
+  .scroll-cue{display:none}
+}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding-block:18px;background:var(--paper-2)}
+.marquee .track{display:flex;width:max-content;animation:marq 38s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee span{font-family:var(--f-display);font-size:clamp(1.3rem,1rem + 1.4vw,2.2rem);white-space:nowrap;padding-inline:28px;display:flex;align-items:center;gap:56px}
+.marquee span::after{content:"✦";color:var(--gold);font-size:.6em}
+@keyframes marq{to{transform:translateX(50%)}}
+
+/* foreword */
+.foreword{padding-block:clamp(80px,12vw,160px)}
+.foreword .wrap{display:grid;gap:36px;justify-items:center;text-align:center}
+.foreword .say{font-family:var(--f-display);font-size:clamp(1.45rem,1.05rem + 1.9vw,2.7rem);line-height:1.5;max-width:30ch;font-weight:300}
+.foreword .say .wd{transition:opacity .2s}
+.foreword .say em{font-style:normal;color:var(--rose)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:.92rem;color:var(--ink-soft)}
+
+/* parts */
+.part{padding-block:clamp(40px,6vw,80px) clamp(60px,8vw,100px);position:relative}
+.part-head{display:grid;gap:14px;margin-bottom:clamp(48px,8vw,100px);grid-template-columns:auto 1fr;align-items:end;column-gap:clamp(20px,4vw,48px)}
+.part-head .no{font-family:var(--f-display);font-size:clamp(5rem,3rem + 9vw,11rem);line-height:.8;color:var(--gold);font-weight:300;grid-row:span 2}
+.part-head h2{font-size:var(--step-3)}
+.part-head p{color:var(--ink-soft);max-width:54ch}
+@media (max-width:640px){.part-head{grid-template-columns:1fr}.part-head .no{grid-row:auto}}
+
+.chapters{display:grid;gap:clamp(80px,12vw,160px)}
+.ch{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,80px);align-items:center;position:relative}
+.ch:nth-child(even){grid-template-columns:.95fr 1.05fr}
+.ch:nth-child(even) .ch-media{order:2}
+.bigl{position:absolute;font-family:var(--f-display);font-size:clamp(14rem,10rem + 18vw,30rem);line-height:.7;color:var(--ghost);z-index:-1;pointer-events:none;user-select:none;top:-.05em}
+.ch:nth-child(odd) .bigl{left:-2%}
+.ch:nth-child(even) .bigl{right:-2%}
+.ch-media{display:grid;gap:14px;min-width:0}
+.ch-media.n2{grid-template-columns:1.3fr 1fr;align-items:end}
+.ch-media.n3{grid-template-columns:1.35fr 1fr}
+.ch-media.n3 .ph:first-child{grid-row:span 2}
+.ph{all:unset;cursor:none;display:block;border-radius:10px;overflow:hidden;background:var(--paper-2);position:relative}
+@media (hover:none){.ph{cursor:zoom-in}}
+.ph:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/5;transform:scale(1.12);will-change:transform}
+.ch-media.n1 .ph img{aspect-ratio:4/4.4}
+.ch-media.n2 .ph:nth-child(2) img{aspect-ratio:3/4.3}
+.ch-media.n2 .ph:nth-child(1){border-radius:999px 999px 10px 10px}
+.ch-media.n1 .ph{border-radius:999px 999px 10px 10px}
+.ch-media.n3 .ph:first-child{border-radius:999px 999px 10px 10px}
+.ch-media.n3 .ph:not(:first-child) img{aspect-ratio:1/1.05}
+.ch-media.n3 .ph:first-child img{aspect-ratio:auto;min-height:100%}
+.ch-text{display:grid;gap:16px;min-width:0}
+.ch-num{font-family:var(--f-display);color:var(--gold);font-size:1.05rem;letter-spacing:.08em;display:flex;align-items:center;gap:14px}
+.ch-num::after{content:"";flex:0 0 56px;height:1px;background:currentColor}
+.ch h3{font-size:var(--step-3)}
+.ch .occasion{color:var(--rose);font-family:var(--f-accent);font-weight:400;font-size:var(--step-1)}
+.ch .body{color:var(--ink-soft);max-width:50ch;font-size:1.06rem}
+.palette{display:flex;gap:10px;align-items:center;margin-top:6px}
+.palette i{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:inline-block;box-shadow:inset 0 -6px 10px rgba(0,0,0,.08);transition:transform .4s var(--ease)}
+.palette:hover i{transform:translateY(-4px)}
+.palette:hover i:nth-child(2){transition-delay:.05s}
+.palette:hover i:nth-child(3){transition-delay:.1s}
+@media (max-width:800px){.ch,.ch:nth-child(even){grid-template-columns:1fr}.ch:nth-child(even) .ch-media{order:0}.bigl{font-size:13rem}}
+
+/* album */
+.album{padding-block:clamp(70px,10vw,130px);background:var(--paper-2)}
+.album .part-head{grid-template-columns:1fr;text-align:center;justify-items:center}
+.grid{columns:4 230px;column-gap:14px}
+.grid .ph{margin-bottom:14px;break-inside:avoid;display:block;width:100%}
+.grid .ph img{aspect-ratio:auto;height:auto;transform:none;transition:transform .9s var(--ease)}
+.grid .ph:hover img{transform:scale(1.06)}
+.grid .ph .cap{position:absolute;inset:auto 0 0 0;padding:40px 14px 12px;background:linear-gradient(transparent,rgba(15,20,34,.75));color:#fff;font-size:.88rem;line-height:1.4;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s var(--ease)}
+.grid .ph:hover .cap,.grid .ph:focus-visible .cap{opacity:1;transform:none}
+@media (max-width:540px){.grid{columns:2;column-gap:8px}.grid .ph{margin-bottom:8px}}
+
+/* contact */
+.contact{background:var(--night);color:var(--night-fg);padding-block:clamp(80px,12vw,150px);position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;width:60vmax;height:60vmax;border-radius:50%;background:radial-gradient(circle,rgba(240,150,90,.28),transparent 60%);bottom:-30vmax;right:-15vmax;animation:breathe 10s ease-in-out infinite}
+.contact .wrap{position:relative;display:grid;gap:30px;justify-items:center;text-align:center}
+.contact .medal{box-shadow:0 0 0 6px var(--night),0 0 0 7px rgba(160,80,40,.25)}
+.contact h2{font-size:var(--step-3);max-width:16ch}
+.contact h2 em{color:var(--night-accent);font-style:normal}
+.contact .sub{color:var(--ink-soft);max-width:46ch}
+.phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;width:100%;max-width:720px}
+.phone{border:1px solid rgba(160,80,40,.18);border-radius:18px;padding:26px 18px;display:grid;gap:16px;justify-items:center;background:rgba(255,255,255,.6);transition:border-color .4s,background .4s}
+.phone:hover{border-color:var(--night-accent);background:#fff}
+.phone .num{font-family:var(--f-display);font-size:clamp(1.6rem,1.2rem + 1.2vw,2.3rem);direction:ltr;user-select:all;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.phone .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.contact .btn{padding:10px 18px}
+.contact .btn.ghost{background:transparent;color:var(--ink)}
+.contact .btn.wa{background:#1f8a55;border-color:#1f8a55;color:#fff}
+
+@media (max-width:580px){.phones{grid-template-columns:1fr}}
+
+/* floating whatsapp */
+.fab{position:fixed;left:calc(18px + env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:25;width:58px;height:58px;border-radius:50%;background:#1f8a55;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -6px rgba(0,0,0,.35);text-decoration:none;transition:transform .4s var(--ease)}
+.fab:hover{transform:scale(1.08)}
+.fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #1f8a55;animation:ping 2.6s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+.fab svg{width:28px;height:28px}
+
+/* custom cursor */
+.cursor{position:fixed;top:0;left:0;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:.8rem;letter-spacing:.12em;pointer-events:none;z-index:40;transform:scale(0);font-weight:600}
+@media (hover:none){.cursor{display:none}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,14,24,.94);display:grid;place-items:center;padding:calc(60px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(64px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));animation:fade .35s ease}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;animation:pop .5s var(--ease)}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:1.5rem;cursor:pointer;display:grid;place-items:center;transition:background .3s}
+.lb button:hover{background:rgba(255,255,255,.25)}
+.lb .x{top:calc(10px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px))}
+.lb .prev{right:calc(12px + env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%)}
+.lb .next{left:calc(12px + env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%)}
+.lb .cap{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom,0px));inset-inline:16px;text-align:center;color:#eee;font-family:var(--f-display);font-size:1.1rem}
+.lb .count{position:absolute;top:calc(22px + env(safe-area-inset-top,0px));right:calc(20px + env(safe-area-inset-right,0px));color:#bbb;font-size:.85rem;letter-spacing:.1em;direction:ltr}
+.toast{position:fixed;bottom:calc(96px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 20px;border-radius:999px;font-size:.92rem;z-index:60}
+
+
+
+
+section[id],article[id]{scroll-margin-top:100px}
+/* ===== header ===== */
+.topbar{background:#f8dccb;color:var(--ink);font-size:.86rem}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:7px}
+.topbar .tb-l,.topbar .tb-r{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.topbar a{text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.topbar a:hover{color:var(--rose)}
+.ico{width:16px;height:16px;flex:none}
+.site-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .4s,box-shadow .4s}
+.site-head.solid{border-color:var(--line);box-shadow:0 10px 30px -22px rgba(120,60,30,.45)}
+.site-head .wrap{display:flex;align-items:center;gap:24px;padding-block:16px;transition:padding .4s var(--ease)}
+.site-head.solid .wrap{padding-block:9px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.brand img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:1px solid var(--line);transition:width .4s var(--ease),height .4s var(--ease)}
+.site-head.solid .brand img{width:44px;height:44px}
+.brand .bt{display:grid;line-height:1.15}
+.brand .bt b{font-family:var(--f-display);font-weight:500;font-size:1.35rem}
+.brand .bt small{font-size:.78rem;color:var(--ink-soft);letter-spacing:.06em}
+.menu{display:flex;align-items:center;gap:4px;list-style:none;margin:0 auto;padding:0}
+.menu>li{position:relative}
+.menu>li>a,.menu>li>button{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font:inherit;font-size:.98rem;font-weight:600;background:none;border:0;cursor:pointer;transition:background .3s,color .3s}
+.menu>li>a:hover,.menu>li>button:hover,.menu>li>a.active{background:var(--paper-2);color:var(--rose)}
+.menu .chev{width:12px;height:12px;transition:transform .3s}
+.has-sub:hover .chev,.has-sub.open .chev{transform:rotate(180deg)}
+.sub{position:absolute;top:100%;right:50%;transform:translate(50%,10px);min-width:560px;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 60px -30px rgba(120,60,30,.45);padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;opacity:0;visibility:hidden;transition:opacity .3s,transform .4s var(--ease),visibility .3s}
+.has-sub:hover .sub,.has-sub:has(.sub :focus-visible) .sub,.has-sub.open .sub{opacity:1;visibility:visible;transform:translate(50%,0)}
+.has-sub.hush .sub{opacity:0!important;visibility:hidden!important}
+.sub h4{margin:0 0 6px;font-size:.78rem;letter-spacing:.14em;color:var(--gold);font-weight:700}
+.sub a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.sub a:hover{background:var(--paper-2);color:var(--rose)}
+.sub a i{font-style:normal;font-family:var(--f-display);color:var(--gold);width:22px}
+.head-actions{display:flex;align-items:center;gap:10px;flex:none}
+.head-phone{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:700;direction:ltr}
+.head-phone .ring{width:40px;height:40px;border-radius:50%;background:var(--paper-2);display:grid;place-items:center;color:var(--rose)}
+.head-phone small{display:block;font-weight:400;font-size:.72rem;color:var(--ink-soft);direction:rtl;text-align:right}
+.burger{display:none;width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;place-items:center;color:var(--ink)}
+.burger span{display:block;width:20px;height:2px;background:currentColor;border-radius:2px;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+@media (max-width:1100px){.head-phone small,.head-phone .num-t{display:none}}
+@media (max-width:980px){
+  .menu,.head-phone{display:none}
+  .burger{display:grid}
+  .head-actions{margin-inline-start:auto}
+}
+@media (max-width:560px){
+  .topbar .wrap{justify-content:center}
+  .topbar .tb-r{display:none}
+  .head-actions .btn{display:none}
+  .brand img{width:46px;height:46px}
+  .brand .bt b{font-size:1.2rem}
+}
+/* drawer */
+.drawer-bg{position:fixed;inset:0;background:rgba(60,30,15,.35);z-index:80;opacity:0;transition:opacity .35s}
+.drawer-bg.on{opacity:1}
+.drawer{position:fixed;top:0;bottom:0;right:0;width:min(380px,88vw);z-index:81;background:var(--paper);box-shadow:-20px 0 60px -20px rgba(80,40,20,.35);transform:translateX(100%);transition:transform .45s var(--ease);display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) 20px;overflow-y:auto}
+.drawer.on{transform:none}
+.drawer .d-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.drawer .x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:1.5rem;cursor:pointer;color:var(--ink)}
+.drawer nav ul{list-style:none;margin:0;padding:10px 0;display:grid}
+.drawer nav a,.drawer nav button.acc{display:flex;align-items:center;justify-content:space-between;width:100%;padding:14px 4px;text-decoration:none;color:var(--ink);font:inherit;font-family:var(--f-display);font-size:1.3rem;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;text-align:right}
+.drawer nav .acc-panel{padding:6px 10px 10px;display:grid;gap:2px;border-bottom:1px solid var(--line)}
+.drawer nav .acc-panel a{font-family:var(--f-body);font-size:1rem;padding:9px 4px;border:0;justify-content:flex-start;gap:10px;color:var(--ink-soft)}
+.drawer nav .acc-panel a i{font-style:normal;color:var(--gold);font-family:var(--f-display);width:22px}
+.drawer .acc[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.drawer .chev{width:14px;height:14px;transition:transform .3s}
+.drawer .d-cta{display:grid;gap:10px;margin-top:auto;padding-top:18px}
+.drawer .d-cta .btn{padding:14px}
+.drawer .d-phones{display:flex;justify-content:space-between;gap:10px;font-size:.95rem;color:var(--ink-soft)}
+.drawer .d-phones a{direction:ltr;text-decoration:none;font-weight:700;color:var(--ink)}
+
+/* ===== footer ===== */
+.site-foot{position:relative;background:#fbe3d4;color:var(--ink);margin-top:0;padding-top:34px}
+.site-foot::before{content:"";position:absolute;top:-1px;inset-inline:0;height:22px;background:radial-gradient(circle at 50% 0,var(--night) 11px,transparent 11.5px) 0 0/30px 22px repeat-x}
+.foot-main{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1.1fr;gap:clamp(24px,4vw,56px);padding-block:clamp(40px,6vw,70px)}
+.f-brand{display:grid;gap:14px;align-content:start}
+.f-brand .brand img{width:64px;height:64px}
+.f-brand p{color:var(--ink-soft);max-width:34ch}
+.f-col h3{font-family:var(--f-body);font-size:.82rem;letter-spacing:.16em;font-weight:700;color:var(--gold);margin-bottom:14px}
+.f-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.f-col a{text-decoration:none;color:var(--ink);transition:color .3s,padding .3s var(--ease)}
+.f-col a:hover{color:var(--rose);padding-inline-start:4px}
+.f-contact li{display:flex;align-items:center;gap:10px}
+.f-contact .ring{width:34px;height:34px;border-radius:50%;background:var(--card);display:grid;place-items:center;color:var(--rose);flex:none}
+.f-col{min-width:0}
+.f-col h3{padding-inline-end:.16em}
+.f-contact li a{font-weight:600;line-height:1.3}
+.f-contact a.fph{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.f-actions{display:flex;flex-wrap:wrap;gap:8px}
+.f-actions .btn{padding:10px 16px;font-size:.9rem}
+.foot-bottom{border-top:1px solid rgba(160,80,40,.2)}
+.foot-bottom .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;padding-block:18px;font-size:.88rem;color:var(--ink-soft)}
+.foot-bottom nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+.foot-bottom a{color:inherit}
+.to-top{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer}
+.to-top:hover{color:var(--rose)}
+@media (max-width:900px){.foot-main{grid-template-columns:1fr 1fr}.f-brand{grid-column:1/-1}}
+@media (max-width:520px){.foot-main{grid-template-columns:1fr 1fr;gap:28px 18px}.f-contact{grid-column:1/-1}.foot-bottom .wrap{justify-content:center;text-align:center}}
+
+
+/* picked concept + phones flash */
+.picked{background:var(--card);border:1px solid #f6cdb5;border-radius:999px;padding:8px 18px;font-weight:600;color:var(--rose)}
+.phones.flash .phone{animation:flash 1.6s var(--ease)}
+@keyframes flash{0%,100%{box-shadow:0 0 0 0 rgba(194,85,58,0)}30%{box-shadow:0 0 0 6px rgba(194,85,58,.35);border-color:var(--rose)}}
+/* lead magnet card */
+.magnet{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,26px);display:grid;gap:12px;box-shadow:0 30px 60px -36px rgba(150,70,30,.45);max-width:520px;position:relative}
+.magnet .badge{justify-self:start;background:#fff0e3;color:var(--rose);border:1px solid #f6cdb5;border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:700}
+.magnet h2{font-size:clamp(1.35rem,1.1rem + 1vw,1.8rem);font-weight:500;line-height:1.25}
+.magnet p.small{font-size:.92rem;color:var(--ink-soft)}
+.qrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.magnet .fld input,.magnet .fld select{padding:11px 12px}
+.magnet .send{padding:14px 20px;font-size:1.02rem}
+@media (max-width:480px){.qrow{grid-template-columns:1fr}}
+.hero .medal{display:none}
+.hero h1{font-size:clamp(3rem,1.6rem + 4.6vw,6.2rem)}
+.hero .wrap{align-items:start}
+.hero .lead{font-size:1.1rem}
+.hero-text{gap:16px}
+@media (max-width:860px){.hero .medal,.hero .lead,.hero .eyebrow{display:none}.fan{height:clamp(280px,78vw,400px)!important}.hero h1{font-size:clamp(2.8rem,13vw,4.4rem)!important}}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
+.result{border-radius:16px;padding:18px;display:grid;gap:10px;background:#fff4ea;border:1px solid #f6cdb5}
+.result.ok{background:#eef8f0;border-color:#b9dfc3}
+.result h4{margin:0;font-family:var(--f-display);font-size:1.3rem;font-weight:500}
+.result .acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn[disabled]{opacity:.7;cursor:progress}
+/* benefits */
+.why{padding-block:clamp(60px,8vw,100px) 0}
+.why ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.why li{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:8px}
+.why li b{font-family:var(--f-display);font-weight:500;font-size:1.3rem}
+.why li span{color:var(--ink-soft)}
+.why .ic{width:44px;height:44px;border-radius:50%;background:var(--paper-2);display:grid;place-items:center;color:var(--rose);font-family:var(--f-display);font-size:1.3rem}
+@media (max-width:760px){.why ul{grid-template-columns:1fr}}
+
+/* skip link */
+.skip{position:absolute;top:-60px;right:16px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;text-decoration:none}
+.skip:focus{top:calc(10px + env(safe-area-inset-top,0px))}
+
+/* part CTA band */
+.band{margin-top:clamp(70px,10vw,120px);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,40px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(120deg,var(--paper-2),var(--paper))}
+.band h3{font-size:var(--step-2)}
+.band p{color:var(--ink-soft)}
+.band .acts{display:flex;flex-wrap:wrap;gap:10px}
+.ch-cta{display:inline-flex;align-items:center;gap:8px;color:var(--rose);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;justify-self:start;margin-top:6px}
+.ch-cta:hover{color:var(--ink)}
+
+/* lead */
+.lead-sec{padding-block:clamp(80px,11vw,140px)}
+.lead-sec .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,72px);align-items:start}
+.steps{display:grid;gap:26px;margin-top:30px;padding:0;list-style:none;counter-reset:st}
+.steps li{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;counter-increment:st}
+.steps li::before{content:counter(st);width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-family:var(--f-display);font-size:1.4rem}
+.steps b{display:block;font-family:var(--f-display);font-weight:500;font-size:1.25rem}
+.steps span{color:var(--ink-soft)}
+.form{background:var(--paper-2);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,4vw,40px);display:grid;gap:18px;min-width:0;box-shadow:0 40px 80px -50px rgba(90,45,20,.45)}
+.form h3{font-size:var(--step-2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{display:grid;gap:6px;min-width:0}
+.fld label{font-weight:600;font-size:.95rem}
+.fld input,.fld select,.fld textarea{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;transition:border-color .3s,box-shadow .3s}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 25%,transparent)}
+.fld textarea{min-height:90px;resize:vertical}
+.fld .err,.consent-err{color:#b3261e;font-size:.85rem}
+.req{color:var(--rose)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;color:var(--ink-soft)}
+.consent{cursor:pointer;padding-block:4px}
+.consent input{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin:1px 0 0;flex:none;border:1.5px solid #dba88f;border-radius:7px;background:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s}
+.consent input::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg) scale(0);transition:transform .2s var(--ease)}
+.consent input:checked{background:var(--rose);border-color:var(--rose)}
+.consent input:checked::after{transform:translateY(-1px) rotate(45deg) scale(1)}
+.consent input:hover{border-color:var(--rose)}
+.consent input:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--rose) 30%,transparent)}
+.consent input[aria-invalid="true"]{border-color:#b3261e;box-shadow:0 0 0 3px rgba(179,38,30,.15)}
+.consent a{color:var(--ink)}
+.form .send{justify-self:stretch;padding:16px 24px;font-size:1.05rem}
+.form .note{font-size:.85rem;color:var(--ink-soft)}
+@media (max-width:860px){.lead-sec .wrap{grid-template-columns:1fr}}
+@media (max-width:480px){.row{grid-template-columns:1fr}}
+.disclaimer{margin-top:28px;text-align:center;font-size:.88rem;color:var(--ink-soft)}
+
+/* footer legal */
+
+/* mobile action bar */
+.mbar{display:none}
+@media (max-width:760px){
+  .mbar{position:fixed;inset:auto 0 0 0;z-index:26;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .mbar .btn{padding:12px 10px}
+  .fab{display:none}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  .toast{bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+}
+
+/* accessibility */
+.a11y-btn{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:27;width:52px;height:52px;border-radius:50%;border:0;background:#1d4ed8;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px -6px rgba(0,0,0,.4)}
+.a11y-btn svg{width:30px;height:30px}
+@media (max-width:760px){.a11y-btn{bottom:calc(84px + env(safe-area-inset-bottom,0px));width:46px;height:46px}}
+.a11y-panel{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:45;width:min(320px,calc(100vw - 32px));background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35);padding:18px;display:grid;gap:10px;max-height:calc(100vh - 120px);overflow:auto}
+@media (max-width:760px){.a11y-panel{bottom:calc(140px + env(safe-area-inset-bottom,0px))}}
+.a11y-panel h2{font-size:1.25rem;font-weight:500}
+.a11y-panel .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.a11y-panel button.o{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--paper-2);color:var(--ink);border-radius:12px;padding:10px 8px;cursor:pointer;text-align:center}
+.a11y-panel button.o[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.a11y-panel .links{display:flex;justify-content:space-between;gap:8px;font-size:.9rem}
+.a11y-panel .links a,.a11y-panel .links button{color:var(--ink);background:none;border:0;font:inherit;cursor:pointer;text-decoration:underline;padding:0}
+:root.a11y-contrast.a11y-contrast{--paper:#ffffff;--paper-2:#ffffff;--ink:#000000;--ink-soft:#111111;--rose:#8a2412;--gold:#5c3d00;--line:#000000;--ghost:#ffffff;--night:#000000;--night-2:#000000;--night-fg:#ffffff;--night-accent:#ffd27a}
+.a11y-links a{text-decoration:underline!important;text-underline-offset:3px}
+.a11y-links a:not(.btn){background:#fff3a0;color:#000!important}
+.a11y-font body,.a11y-font h1,.a11y-font h2,.a11y-font h3,.a11y-font .say,.a11y-font .tag,.a11y-font .occasion{font-family:Arial,"Arial Hebrew",sans-serif!important;font-style:normal!important;letter-spacing:.01em}
+.a11y-noanim *,.a11y-noanim *::before,.a11y-noanim *::after{animation:none!important;transition:none!important}
+.a11y-noanim .ph img{transform:none!important}
+.a11y-noanim .marquee .track{animation:none!important}
+
+/* legal dialogs */
+.doc{position:fixed;inset:0;z-index:70;background:rgba(30,18,12,.55);display:grid;place-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.doc .sheet{background:var(--paper);color:var(--ink);border-radius:20px;max-width:760px;width:100%;max-height:100%;overflow:auto;padding:clamp(22px,4vw,44px);position:relative}
+.doc .sheet h2{font-size:var(--step-2);margin-bottom:6px}
+.doc .sheet h3{font-family:var(--f-body);font-weight:700;font-size:1.05rem;margin-top:22px;margin-bottom:6px}
+.doc .sheet p,.doc .sheet li{color:var(--ink-soft);line-height:1.75;font-size:1rem}
+.doc .sheet ul{padding-inline-start:20px;margin:6px 0}
+.doc .sheet .upd{font-size:.85rem;color:var(--gold)}
+.doc .close{position:sticky;top:0;float:left;margin:-8px -8px 0 0;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--paper-2);color:var(--ink);font-size:1.4rem;cursor:pointer}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .ph img{transform:none}
+}
+
+/* ===== typography system ===== */
+/* Display: Bellefair (boutique high-contrast serif, single weight). Accent: Frank Ruhl Libre light. Body/UI: IBM Plex Sans Hebrew. */
+body{font-size:clamp(1.02rem,.98rem + .2vw,1.12rem);line-height:1.8;font-weight:400;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"kern"}
+h1,h2,h3,h4,.brand .bt b,.steps b,.why li b,.result h4,.magnet h2,.ch-num,.part-head .no,.bigl,.marquee span,.foreword .say,.phone .num,.label{font-synthesis:none}
+h1,h2,h3{font-weight:400;letter-spacing:-.005em;line-height:1.12}
+.hero h1{line-height:.95;letter-spacing:-.01em}
+.part-head h2,.contact h2,.lead-sec h2{line-height:1.1}
+.ch h3{font-size:clamp(2rem,1.4rem + 2.6vw,3.6rem);line-height:1.08}
+.ch .body,.part-head p,.hero .lead,.contact .sub{font-weight:300;line-height:1.85;color:var(--ink-soft)}
+.ch .body{font-size:1.08rem}
+.foreword .say{font-family:var(--f-accent);font-weight:300;line-height:1.55}
+.eyebrow{letter-spacing:.1em;font-size:.82rem;font-weight:600}
+.ch-num{font-family:var(--f-accent);font-weight:400;letter-spacing:.04em}
+.brand .bt b{font-family:var(--f-display);font-weight:400;font-size:1.5rem;letter-spacing:.01em}
+.brand .bt small{font-family:var(--f-body);font-weight:400;letter-spacing:.04em}
+.menu>li>a,.menu>li>button{font-weight:500;font-size:1rem}
+.btn{font-weight:600;letter-spacing:.01em}
+.steps b,.why li b,.result h4,.magnet h2{font-family:var(--f-display);font-weight:400}
+.why li b{font-size:1.55rem}
+.steps b{font-size:1.4rem}
+.magnet h2{font-size:clamp(1.5rem,1.2rem + 1.1vw,2rem);line-height:1.2}
+.form h3{font-size:clamp(1.7rem,1.3rem + 1.2vw,2.3rem)}
+.fld label{font-weight:500}
+.marquee span{font-family:var(--f-display);font-weight:400}
+.f-col h3{font-family:var(--f-body);letter-spacing:.1em}
+.doc .sheet h2{font-family:var(--f-display);font-weight:400}
+.doc .sheet h3{font-family:var(--f-body);font-weight:600}
+/* numbers */
+.phone .num,.fph,.head-phone .num-t,.topbar span[dir="ltr"],.drawer .d-phones a{font-family:var(--f-display);font-variant-numeric:lining-nums tabular-nums;letter-spacing:.05em;font-weight:400}
+.phone .num{font-size:clamp(1.9rem,1.4rem + 1.4vw,2.6rem)}
+.fph{font-size:1.2rem}
+.head-phone .num-t{font-size:1.25rem}
+.head-phone small{font-family:var(--f-body);letter-spacing:0}
+/* names */
+.phone .who{font-family:var(--f-accent);font-size:1.35rem;color:var(--rose);font-weight:400;line-height:1}
+.phone{gap:10px}
+.phone .acts{margin-top:6px}
+.topbar .nm{font-weight:600;margin-inline-end:2px}
+.fnm{font-weight:600;min-width:3.2em}
+.drawer .d-phones a{display:grid;font-size:1.15rem}
+.drawer .d-phones small{font-family:var(--f-body);font-size:.8rem;color:var(--ink-soft);letter-spacing:0;text-align:right}
+
+@media (max-width:420px){.topbar{font-size:.8rem}.topbar .tb-l{gap:12px}}
+</style>
+
+<a class="skip" href="#main">דילוג לתוכן הראשי</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="tb-l"><a href="tel:+972548104625"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><b class="nm">אושר</b><span dir="ltr">054-8104625</span></a><a class="hide-m" href="tel:+972505613976"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><b class="nm">זיוה</b><span dir="ltr">050-5613976</span></a></div>
+    <div class="tb-r"><span>עריכת שולחנות בוטיק לחגים ולאירועים פרטיים</span><a href="https://wa.me/972548104625" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>וואטסאפ</a></div>
+  </div>
+</div>
+<header class="site-head" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="סיפורי שולחן, לראש העמוד"><img src="img/logo.jpg" alt=""><span class="bt"><b>סיפורי שולחן</b><small>עריכת שולחנות בוטיק</small></span></a>
+    <nav aria-label="ניווט ראשי">
+      <ul class="menu">
+        <li><a href="#top" data-spy="top">בית</a></li>
+        <li class="has-sub"><button type="button" aria-expanded="false" aria-controls="sub-concepts">קונספטים<svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+          <div class="sub" id="sub-concepts">
+            <div><h4>חגים ומועדים</h4><a href="#ch-1"><i>א׳</i>סיפור של אור ותכלת</a><a href="#ch-2"><i>ב׳</i>סיפור של שפע מהטבע</a><a href="#ch-3"><i>ג׳</i>סיפור של קציר וכפר</a><a href="#ch-4"><i>ד׳</i>סיפור של מלכים</a></div>
+            <div><h4>אירוח בוטיק</h4><a href="#ch-5"><i>ה׳</i>אלגנטיות בכחול רויאל ולבן</a><a href="#ch-6"><i>ו׳</i>בראנץ' בגן האנגלי</a><a href="#ch-7"><i>ז׳</i>רומנטיקה בוורוד וינטג'</a><a href="#ch-8"><i>ח׳</i>שולחן אבירים בגוונים מעושנים</a><a href="#ch-9"><i>ט׳</i>שיק כפרי מעודן</a></div>
+          </div>
+        </li>
+        <li><a href="#album" data-spy="album">אלבום</a></li>
+        <li><a href="#lead" data-spy="lead">איך זה עובד</a></li>
+        <li><a href="#contact" data-spy="contact">צור קשר</a></li>
+      </ul>
+    </nav>
+    <div class="head-actions">
+      <a class="head-phone" href="tel:+972548104625"><span class="ring"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span class="num-t"><small>אושר · לתיאום והזמנות</small>054-8104625</span></a>
+      <a class="btn mag" href="tel:+972548104625" data-cta>ייעוץ קונספט חינם</a>
+      <button class="burger" id="burger" type="button" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="drawer"><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="drawer-bg" id="drawerBg" hidden></div>
+<aside class="drawer" id="drawer" aria-label="תפריט" aria-hidden="true" inert>
+  <div class="d-head"><a class="brand" href="#top"><img src="img/logo.jpg" alt=""><span class="bt"><b>סיפורי שולחן</b><small>עריכת שולחנות בוטיק</small></span></a><button class="x" type="button" aria-label="סגירת תפריט">×</button></div>
+  <nav aria-label="תפריט נייד"><ul>
+    <li><a href="#top">בית</a></li>
+    <li><button class="acc" type="button" aria-expanded="false" aria-controls="acc-1">חגים ומועדים<svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="acc-panel" id="acc-1" hidden><a href="#ch-1"><i>א׳</i>סיפור של אור ותכלת</a><a href="#ch-2"><i>ב׳</i>סיפור של שפע מהטבע</a><a href="#ch-3"><i>ג׳</i>סיפור של קציר וכפר</a><a href="#ch-4"><i>ד׳</i>סיפור של מלכים</a></div></li>
+    <li><button class="acc" type="button" aria-expanded="false" aria-controls="acc-2">אירוח בוטיק<svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="acc-panel" id="acc-2" hidden><a href="#ch-5"><i>ה׳</i>אלגנטיות בכחול רויאל ולבן</a><a href="#ch-6"><i>ו׳</i>בראנץ' בגן האנגלי</a><a href="#ch-7"><i>ז׳</i>רומנטיקה בוורוד וינטג'</a><a href="#ch-8"><i>ח׳</i>שולחן אבירים בגוונים מעושנים</a><a href="#ch-9"><i>ט׳</i>שיק כפרי מעודן</a></div></li>
+    <li><a href="#album">אלבום</a></li>
+    <li><a href="#lead">איך זה עובד</a></li>
+    <li><a href="#contact">צור קשר</a></li>
+  </ul></nav>
+  <div class="d-cta">
+    <a class="btn" href="tel:+972548104625" data-cta>ייעוץ קונספט חינם</a>
+    <a class="btn wa" href="https://wa.me/972548104625" target="_blank" rel="noopener">כתבו לנו בוואטסאפ</a>
+    <div class="d-phones"><a href="tel:+972548104625"><small>אושר</small>054-8104625</a><a href="tel:+972505613976"><small>זיוה</small>050-5613976</a></div>
+  </div>
+</aside>
+
+
+<main id="main" tabindex="-1">
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-text">
+      <img class="medal h-in" src="img/logo.jpg" alt="הלוגו של סיפורי שולחן: צלחת, מפית קשורה, מזלג וסכין">
+      <p class="eyebrow h-in">עריכת שולחנות בוטיק</p>
+      <h1 id="h1"><span class="w"><span>סיפורי</span></span> <span class="w"><span>שולחן</span></span></h1>
+      <p class="tag h-in">כשלכל שולחן יש סיפור משלו</p>
+      <p class="lead h-in">עיצוב שולחן הוא הרבה מעבר לסידור כלים. זו האמנות של יצירת אווירה ורקימת סיפור סביב חוויה משותפת.</p>
+      <form class="magnet h-in" data-lead="hero" novalidate aria-labelledby="mg-t">
+        <span class="badge">ללא עלות וללא התחייבות</span>
+        <h2 id="mg-t">קבלו רעיון לקונספט אישי לשולחן שלכם</h2>
+        <p class="small">השאירו פרטים ונחזור אליכם עם הצעה לסגנון, צבעים ופריטים שמתאימים לאירוע.</p>
+        <div class="qrow">
+          <div class="fld"><label class="sr" for="h-name">שם</label><input id="h-name" name="name" placeholder="שם *" autocomplete="name" required><span class="err" hidden>נא למלא שם</span></div>
+          <div class="fld"><label class="sr" for="h-phone">טלפון</label><input id="h-phone" name="phone" type="tel" inputmode="tel" placeholder="טלפון *" autocomplete="tel" dir="rtl" required><span class="err" hidden>נא למלא מספר טלפון תקין</span></div>
+        </div>
+        <div class="fld"><label class="sr" for="h-type">סוג האירוע</label><select id="h-type" name="type"><option>אירוח חג</option><option>יום הולדת</option><option>בר / בת מצווה</option><option>בראנץ' או ארוחה משפחתית</option><option>אירוע פרטי</option><option>אחר</option></select></div>
+        <label class="consent"><input type="checkbox" name="consent" required><span>אני מסכים/ה ל<a href="#privacy" data-doc="privacy">מדיניות הפרטיות</a> ושתחזרו אליי בנוגע לפנייה. <span class="req" aria-hidden="true">*</span></span></label>
+        <span class="err consent-err" hidden>נא לאשר כדי לשלוח</span>
+        <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn send mag" type="submit">אני רוצה רעיון לקונספט</button>
+        <div class="out" aria-live="polite"></div>
+      </form>
+    </div>
+    <div class="fan" id="fan" aria-hidden="true">
+      <figure class="f1"><img src="img/t66.jpg" alt=""></figure>
+      <figure class="f3"><img src="img/t9.jpg" alt=""></figure>
+      <figure class="f2"><img src="img/t67.jpg" alt=""></figure>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span>גללו</span><i></i></div>
+</header>
+
+<div class="marquee" aria-label="סוגי אירועים">
+  <div class="track">
+    <span>חנוכה</span><span>ט״ו בשבט</span><span>ראש השנה</span><span>שבועות</span><span>פורים</span><span>בראנץ׳ בגן</span><span>ימי הולדת</span><span>בר ובת מצווה</span><span>ארוחות שישי</span><span>אירועים פרטיים</span>
+    <span aria-hidden="true">חנוכה</span><span aria-hidden="true">ט״ו בשבט</span><span aria-hidden="true">ראש השנה</span><span aria-hidden="true">שבועות</span><span aria-hidden="true">פורים</span><span aria-hidden="true">בראנץ׳ בגן</span><span aria-hidden="true">ימי הולדת</span><span aria-hidden="true">בר ובת מצווה</span><span aria-hidden="true">ארוחות שישי</span><span aria-hidden="true">אירועים פרטיים</span>
+  </div>
+</div>
+
+
+<section class="why" aria-labelledby="h-why">
+  <div class="wrap">
+    <h2 id="h-why" class="sr">למה סיפורי שולחן</h2>
+    <ul>
+      <li class="rv"><span class="ic" aria-hidden="true">✦</span><b>קונספט אישי</b><span>כל שולחן נבנה סביב הסיפור שלכם: החג, האנשים והמקום.</span></li>
+      <li class="rv"><span class="ic" aria-hidden="true">✦</span><b>תשומת לב לפרטים</b><span>טקסטיל, טקסטורות, כלי הגשה, נרות ואלמנטים מותאמים אישית.</span></li>
+      <li class="rv"><span class="ic" aria-hidden="true">✦</span><b>מסורת וחדשנות</b><span>מאירוח חג אינטימי ועד מסיבת קונספט נועזת.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="foreword" aria-labelledby="fw">
+  <div class="wrap">
+    <h2 class="eyebrow" id="fw">הקדמה</h2>
+    <p class="say" id="say">כל שולחן ב"סיפורי שולחן" נולד מתוך <em>חיבור מדויק בין מסורת לחדשנות</em>, עם תשומת לב קפדנית לפרטים הקטנים ביותר: משילובי טקסטיל וטקסטורות עשירות ועד לבחירת כלי הגשה, נרות ואלמנטים דקורטיביים מותאמים אישית. כל עיצוב נבנה כדי לעורר השראה ולהפוך את הרגע <em>לסיפור בלתי נשכח</em>.</p>
+    <div class="tags rv"><span>אירוח חג אינטימי</span><span>מסיבות קונספט נועזות</span><span>שולחנות בוטיק קלאסיים</span><span>בופה ובר מתוקים</span></div>
+  </div>
+</section>
+
+<section class="part" id="chagim" aria-labelledby="h-chagim">
+  <div class="wrap">
+    <div class="part-head rv">
+      <span class="no" aria-hidden="true">I</span>
+      <h2 id="h-chagim">חגים ומועדים</h2>
+      <p>פרקים נבחרים מתוך "סיפורי שולחן": קונספטים שנבנו סביב לוח השנה העברי, מהאור של חנוכה ועד הקציר של שבועות.</p>
+    </div>
+    <div class="chapters">
+      <article class="ch" id="ch-1">
+        <span class="bigl" aria-hidden="true">א</span>
+        <div class="ch-media n3" data-imgs="t16|t64|t6"></div>
+        <div class="ch-text">
+          <span class="ch-num">פרק א׳</span>
+          <h3>סיפור של אור ותכלת</h3>
+          <p class="occasion">שולחן חנוכה מלכותי</p>
+          <p class="body">עיצוב חגיגי ורך המשלב פלטת צבעים של תכלת פסטלי, לבן וזהב קלאסי. במרכז השולחן חנוכיית פליז מרשימה עם נרות מעוטרים בציורים עדינים, לצד ראנר שיפון נשפך, סביבונים מוזהבים ומראה מעוצבת עם כיתוב חגיגי המשלימה את האווירה המאירה.</p>
+          <div class="palette" aria-label="פלטת צבעים: תכלת, לבן, זהב"><i style="background:#bcd3ea"></i><i style="background:#fbfbf8"></i><i style="background:#c9a45c"></i></div>
+        </div>
+      </article>
+      <article class="ch" id="ch-2">
+        <span class="bigl" aria-hidden="true">ב</span>
+        <div class="ch-media n2" data-imgs="t72|t36"></div>
+        <div class="ch-text">
+          <span class="ch-num">פרק ב׳</span>
+          <h3>סיפור של שפע מהטבע</h3>
+          <p class="occasion">ט"ו בשבט וראש השנה בסגנון ראסטיק-בוהו</p>
+          <p class="body">שולחן שכולו מחווה לאדמה ולפירותיה, המבוסס על חומרים טבעיים. העיצוב כולל פלייסמטים מקש קלוע, קעריות עץ עמוסות ברימונים, תמרים, תאנים ואגוזים, ענפי זית לאורך השולחן ומפיות בד בהדפס בוטני החבוקות בחבקים קלועים.</p>
+          <div class="palette" aria-label="פלטת צבעים: קש, זית, רימון"><i style="background:#d8bf8f"></i><i style="background:#7d8a55"></i><i style="background:#a5323a"></i></div>
+        </div>
+      </article>
+      <article class="ch" id="ch-3">
+        <span class="bigl" aria-hidden="true">ג</span>
+        <div class="ch-media n1" data-imgs="t18"></div>
+        <div class="ch-text">
+          <span class="ch-num">פרק ג׳</span>
+          <h3>סיפור של קציר וכפר</h3>
+          <p class="occasion">שולחן שבועות חווייתי</p>
+          <p class="body">עיצוב המביא את אווירת המשק והטבע ישירות אל פינת האוכל. שילוב של ראנר פשתן בגוון טבעי, קוביות חציר ואלומות חיטה, פלטות גבינות עשירות על בוצ'רים מעץ עם מיתוג אישי, בקבוקוני חלב אישיים וכלים בנגיעה כפרית עדינה.</p>
+          <div class="palette" aria-label="פלטת צבעים: פשתן, חיטה, חלב"><i style="background:#cdbb9c"></i><i style="background:#e2c27a"></i><i style="background:#fbf8f0"></i></div>
+        </div>
+      </article>
+      <article class="ch" id="ch-4">
+        <span class="bigl" aria-hidden="true">ד</span>
+        <div class="ch-media n3" data-imgs="t11|t81|t17"></div>
+        <div class="ch-text">
+          <span class="ch-num">פרק ד׳</span>
+          <h3>סיפור של מלכים</h3>
+          <p class="occasion">"פורים על הלוח": קונספט שחמט תיאטרלי</p>
+          <p class="body">הפקה קונספטואלית מלאה לבופה ובר מתוקים ברוח חג הפורים ומשחק המלכים. העיצוב נשען על קונטרסט דרמטי של שחור, לבן וזהב, ומשלב מפות משובצות ופסים, כלי שחמט דקורטיביים, מסכות תחרה ומיתוג קיר הומוריסטי המחבר בין מגילת אסתר לאסטרטגיית המשחק.</p>
+          <div class="palette" aria-label="פלטת צבעים: שחור, לבן, זהב"><i style="background:#161616"></i><i style="background:#fafafa"></i><i style="background:#c9a45c"></i></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="band rv">
+      <div><h3>החג הבא כבר בדרך</h3><p>ספרו לנו איזה חג אתם מארחים, ונבנה לכם שולחן עם סיפור משלו.</p></div>
+      <div class="acts"><a class="btn mag" href="tel:+972548104625" data-cta>לתיאום שולחן לחג</a><a class="btn wa" href="https://wa.me/972548104625" target="_blank" rel="noopener">וואטסאפ</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="boutique" aria-labelledby="h-boutique">
+  <div class="wrap">
+    <div class="part-head rv">
+      <span class="no" aria-hidden="true">II</span>
+      <h2 id="h-boutique">אירוח בוטיק ואירועים פרטיים</h2>
+      <p>קלאסיקה על-זמנית: שולחנות לארוחות משפחתיות, בראנצ'ים, ימי הולדת ואירועים קטנים שמרגישים גדולים.</p>
+    </div>
+    <div class="chapters">
+      <article class="ch" id="ch-5">
+        <span class="bigl" aria-hidden="true">ה</span>
+        <div class="ch-media n2" data-imgs="t66|t13"></div>
+        <div class="ch-text">
+          <span class="ch-num">פרק ה׳</span>
+          <h3>אלגנטיות בכחול רויאל ולבן</h3>
+          <p class="body">עיצוב שולחן קלאסי ומעודן בהשראת פורצלן אירופאי. ראנר בהדפס בוטני כחול-לבן (Toile) משתלב בהרמוניה עם פמוטי זהב דקים וגבוהים, כוסות יין מובחרות וכלי הגשה מעוטרים בפס זהב עדין.</p>
+          <div class="palette" aria-label="פלטת צבעים: כחול רויאל, לבן, זהב"><i style="background:#2b4a8b"></i><i style="background:#fbfbf8"></i><i style="background:#c9a45c"></i></div>
+        </div>
+      </article>
+      <article class="ch" id="ch-6">
+        <span class="bigl" aria-hidden="true">ו</span>
+        <div class="ch-media n2" data-imgs="t20|t15"></div>
+        <div class="ch-text">
+          <span class="ch-num">פרק ו׳</span>
+          <h3>בראנץ' בגן האנגלי</h3>
+          <p class="body">משחק צבעים רך ומרענן של ורוד פודרה, תכלת בייבי וכחול קלאסי. השולחן משלב צלחות משובצות (Gingham) בסגנון רטרו-שיק, מפיות פשתן בגווני פסטל החבוקות בטבעות קלאסיות וסכו"ם מוזהב.</p>
+          <div class="palette" aria-label="פלטת צבעים: ורוד פודרה, תכלת בייבי, כחול"><i style="background:#efc7c4"></i><i style="background:#c7dcef"></i><i style="background:#2f4f8f"></i></div>
+        </div>
+      </article>
+      <article class="ch" id="ch-7">
+        <span class="bigl" aria-hidden="true">ז</span>
+        <div class="ch-media n2" data-imgs="t8|t82"></div>
+        <div class="ch-text">
+          <span class="ch-num">פרק ז׳</span>
+          <h3>רומנטיקה בוורוד וינטג'</h3>
+          <p class="body">חגיגה של גווני ורוד ואצילות קלאסית. מפת פסים בגווני ורוד ולבן מהווה רקע לצלחות פורצלן בגימור גלי מוזהב, גביעי קריסטל מנצנצים ונרות אווירה בגביעי זכוכית מוזהבים.</p>
+          <div class="palette" aria-label="פלטת צבעים: ורוד, לבן, זהב"><i style="background:#e9a9b4"></i><i style="background:#fdf9f7"></i><i style="background:#c9a45c"></i></div>
+        </div>
+      </article>
+      <article class="ch" id="ch-8">
+        <span class="bigl" aria-hidden="true">ח</span>
+        <div class="ch-media n1" data-imgs="t84"></div>
+        <div class="ch-text">
+          <span class="ch-num">פרק ח׳</span>
+          <h3>שולחן אבירים בגוונים מעושנים</h3>
+          <p class="body">עיצוב ארוך ומרשים המשלב ראנר שיפון בגוון תכלת-אפרפר מעושן עם פמוטי ברונזה מפותלים ונרות גבוהים בגבהים משתנים. השילוב עם קראפים מזכוכית, צלחות וינטג' מעוטרות וסכו"ם זהב יוצר מראה עשיר וחגיגי במיוחד.</p>
+          <div class="palette" aria-label="פלטת צבעים: תכלת מעושן, ברונזה, זהב"><i style="background:#a9b7c6"></i><i style="background:#8a6a45"></i><i style="background:#c9a45c"></i></div>
+        </div>
+      </article>
+      <article class="ch" id="ch-9">
+        <span class="bigl" aria-hidden="true">ט</span>
+        <div class="ch-media n2" data-imgs="t92|t9"></div>
+        <div class="ch-text">
+          <span class="ch-num">פרק ט׳</span>
+          <h3>שיק כפרי מעודן</h3>
+          <p class="body">שילוב מדויק בין מפת פסים בגווני פשתן טבעי לבין צלחות בהדפס עשיר (Liberty style). פמוטי זכוכית מחורצים עם נרות ורודים גבוהים וגביעי קריסטל מעניקים לשולחן גובה, קלילות וסטייל מוקפד.</p>
+          <div class="palette" aria-label="פלטת צבעים: פשתן, ורוד, קריסטל"><i style="background:#cdbb9c"></i><i style="background:#ecb3bd"></i><i style="background:#eef2f3"></i></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="band rv">
+      <div><h3>אהבתם סגנון מסוים?</h3><p>נתאים אותו לאירוע שלכם: לצבעים, למספר המוזמנים ולמקום.</p></div>
+      <div class="acts"><a class="btn mag" href="tel:+972548104625" data-cta>לקבלת הצעה</a><a class="btn wa" href="https://wa.me/972548104625" target="_blank" rel="noopener">וואטסאפ</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="album" id="album" aria-labelledby="h-album">
+  <div class="wrap">
+    <div class="part-head rv">
+      <span class="eyebrow">אלבום</span>
+      <h2 id="h-album">עוד מהשולחנות שלנו</h2>
+      <p>בר מצווה, ימי הולדת, סוכה, שבת ובראנצ'ים. לחצו על תמונה להגדלה.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="disclaimer">התמונות ממחישות סגנונות עיצוב. כל שולחן מותאם אישית, והפריטים בפועל עשויים להשתנות לפי זמינות.</p>
+  </div>
+</section>
+
+<section class="lead-sec" id="lead" aria-labelledby="h-lead">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">הזמנת שולחן</p>
+      <h2 id="h-lead" style="font-size:var(--step-3);margin-top:10px">כך נולד הסיפור של השולחן שלכם</h2>
+      <ol class="steps">
+        <li><div><b>מספרים לנו על האירוע</b><span>ממלאים את הטופס או שולחים וואטסאפ: מה חוגגים, מתי וכמה מוזמנים.</span></div></li>
+        <li><div><b>בונים קונספט אישי</b><span>נציע פלטת צבעים, טקסטיל, כלים ואלמנטים שמתאימים לכם ולמקום.</span></div></li>
+        <li><div><b>עורכים את השולחן</b><span>מגיעים, מעצבים ומשאירים אתכם עם שולחן מוכן לרגע.</span></div></li>
+      </ol>
+    </div>
+    <form class="form rv" id="leadForm" data-lead="full" novalidate aria-labelledby="lf-t">
+      <h3 id="lf-t">בדיקת תאריך וקבלת הצעה</h3>
+      <p class="note">מעדיפים לדבר? <a href="tel:+972548104625" data-cta>חייגו לאושר 054-8104625</a></p>
+      <div class="row">
+        <div class="fld"><label for="f-name">שם מלא <span class="req" aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required><span class="err" hidden>נא למלא שם כדי שנדע איך לפנות אליכם</span></div>
+        <div class="fld"><label for="f-phone">טלפון <span class="req" aria-hidden="true">*</span></label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="rtl" required><span class="err" hidden>נא למלא מספר טלפון תקין, לדוגמה 050-1234567</span></div>
+      </div>
+      <div class="row">
+        <div class="fld"><label for="f-email">אימייל</label><input id="f-email" name="email" type="email" autocomplete="email" dir="ltr"><span class="err" hidden>כתובת האימייל לא נראית תקינה</span></div>
+        <div class="fld"><label for="f-type">סוג האירוע</label>
+          <select id="f-type" name="type"><option>אירוח חג</option><option>יום הולדת</option><option>בר / בת מצווה</option><option>בראנץ' או ארוחה משפחתית</option><option>אירוע פרטי</option><option>אחר</option></select></div>
+      </div>
+      <div class="row">
+        <div class="fld"><label for="f-date">תאריך משוער</label><input id="f-date" name="date" type="date"></div>
+        <div class="fld"><label for="f-guests">מספר מוזמנים</label><input id="f-guests" name="guests" type="number" min="1" inputmode="numeric"></div>
+      </div>
+      <div class="fld"><label for="f-concept">קונספט או סגנון שאהבתם</label><input id="f-concept" name="concept" placeholder="לדוגמה: אלגנטיות בכחול רויאל ולבן"></div>
+      <div class="fld"><label for="f-notes">עוד משהו שחשוב לכם?</label><textarea id="f-notes" name="notes"></textarea></div>
+      <label class="consent"><input type="checkbox" id="f-consent" name="consent" required><span>קראתי את <a href="#privacy" data-doc="privacy">מדיניות הפרטיות</a> ואני מסכים/ה שתחזרו אליי בנוגע לפנייה זו. <span class="req" aria-hidden="true">*</span></span></label>
+      <span class="err consent-err" hidden>נא לאשר את מדיניות הפרטיות כדי לשלוח</span>
+      <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn send" type="submit">שליחת פרטים וקבלת הצעה</button>
+      <div class="out" aria-live="polite"></div>
+      <p class="note">הפרטים נשלחים ישירות לתיבת המייל של סיפורי שולחן ומשמשים רק כדי לחזור אליכם.</p>
+    </form>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="h-contact">
+  <div class="wrap">
+    <img class="medal rv" src="img/logo.jpg" alt="">
+    <h2 id="h-contact" class="rv">בואו נרקום יחד את <em>הסיפור</em> של השולחן הבא שלכם</h2>
+    <p class="sub rv">להזמנות, ייעוץ והתאמת קונספט אישי לאירוע שלכם. ספרו לנו מה חוגגים, כמה מוזמנים ומתי, ונחזור אליכם עם רעיון.</p>
+    <p class="picked" id="picked" hidden aria-live="polite"></p>
+    <div class="phones">
+      <div class="phone rv">
+        <span class="who">אושר</span>
+        <span class="num">054-8104625</span>
+        <div class="acts">
+          <a class="btn wa" href="https://wa.me/972548104625" target="_blank" rel="noopener">וואטסאפ</a>
+          <a class="btn" href="tel:+972548104625">חיוג לאושר</a>
+          <button class="btn ghost" type="button" data-copy="054-8104625">העתקה</button>
+        </div>
+      </div>
+      <div class="phone rv">
+        <span class="who">זיוה</span>
+        <span class="num">050-5613976</span>
+        <div class="acts">
+          <a class="btn wa" href="https://wa.me/972505613976" target="_blank" rel="noopener">וואטסאפ</a>
+          <a class="btn" href="tel:+972505613976">חיוג לזיוה</a>
+          <button class="btn ghost" type="button" data-copy="050-5613976">העתקה</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-main">
+    <div class="f-brand">
+      <a class="brand" href="#top"><img src="img/logo.jpg" alt=""><span class="bt"><b>סיפורי שולחן</b><small>עריכת שולחנות בוטיק</small></span></a>
+      <p>כשלכל שולחן יש סיפור משלו. עיצוב שולחנות לחגים, לאירוח בוטיק ולאירועים פרטיים, עם תשומת לב לכל פרט.</p>
+      <div class="f-actions"><a class="btn" href="tel:+972548104625" data-cta>ייעוץ קונספט חינם</a><a class="btn wa" href="https://wa.me/972548104625" target="_blank" rel="noopener">וואטסאפ</a></div>
+    </div>
+    <div class="f-col"><h3>ניווט</h3><ul><li><a href="#top">בית</a></li><li><a href="#chagim">חגים ומועדים</a></li><li><a href="#boutique">אירוח בוטיק</a></li><li><a href="#album">אלבום</a></li><li><a href="#lead">איך זה עובד</a></li><li><a href="#contact">צור קשר</a></li></ul></div>
+    <div class="f-col"><h3>קונספטים נבחרים</h3><ul><li><a href="#ch-1">סיפור של אור ותכלת</a></li><li><a href="#ch-4">סיפור של מלכים</a></li><li><a href="#ch-5">אלגנטיות בכחול רויאל ולבן</a></li><li><a href="#ch-6">בראנץ' בגן האנגלי</a></li><li><a href="#ch-9">שיק כפרי מעודן</a></li></ul></div>
+    <div class="f-col f-contact"><h3>צרו קשר</h3><ul>
+      <li><span class="ring"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span class="fnm">אושר</span><a class="fph" href="tel:+972548104625">054-8104625</a></li>
+      <li><span class="ring"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span class="fnm">זיוה</span><a class="fph" href="tel:+972505613976">050-5613976</a></li>
+      <li><span class="ring"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg></span><a href="https://wa.me/972548104625" target="_blank" rel="noopener">שליחת הודעה בוואטסאפ</a></li>
+    </ul></div>
+  </div>
+  <div class="foot-bottom"><div class="wrap">
+    <span>© 2026 סיפורי שולחן. כל הזכויות שמורות.</span>
+    <nav aria-label="מידע משפטי"><a href="#accessibility" data-doc="accessibility">הצהרת נגישות</a><a href="#privacy" data-doc="privacy">מדיניות פרטיות</a><a href="#terms" data-doc="terms">תנאי שימוש וזכויות יוצרים</a></nav>
+    <button class="to-top" type="button" id="toTop">חזרה למעלה <span aria-hidden="true">↑</span></button>
+  </div></div>
+</footer>
+
+<div class="mbar" aria-label="יצירת קשר מהירה"><a class="btn wa" href="https://wa.me/972548104625" target="_blank" rel="noopener">וואטסאפ</a><a class="btn" href="tel:+972548104625" data-cta>להזמנת שולחן</a></div>
+
+<button class="a11y-btn" id="a11yBtn" type="button" aria-label="תפריט נגישות" aria-expanded="false" aria-controls="a11yPanel"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M20 8.5c0 .6-.4 1-1 1.1l-4.5.6V13l1.9 6.7a1 1 0 0 1-1.9.6L12.6 15h-1.2l-1.9 5.3a1 1 0 0 1-1.9-.6L9.5 13v-2.8L5 9.6a1 1 0 0 1 .2-2l5 .6h3.6l5-.6a1 1 0 0 1 1.2.9z"/></svg></button>
+<div class="a11y-panel" id="a11yPanel" role="dialog" aria-labelledby="a11yTitle" hidden>
+  <h2 id="a11yTitle">התאמות נגישות</h2>
+  <div class="opts">
+    <button class="o" type="button" data-a="bigger">הגדלת טקסט</button>
+    <button class="o" type="button" data-a="smaller">הקטנת טקסט</button>
+    <button class="o" type="button" data-t="a11y-contrast" aria-pressed="false">ניגודיות גבוהה</button>
+    <button class="o" type="button" data-t="a11y-links" aria-pressed="false">הדגשת קישורים</button>
+    <button class="o" type="button" data-t="a11y-font" aria-pressed="false">גופן קריא</button>
+    <button class="o" type="button" data-t="a11y-noanim" aria-pressed="false">עצירת אנימציות</button>
+  </div>
+  <div class="links"><button type="button" data-a="reset">איפוס הגדרות</button><a href="#accessibility" data-doc="accessibility">הצהרת נגישות</a></div>
+</div>
+
+
+<a class="fab" href="https://wa.me/972548104625" target="_blank" rel="noopener" aria-label="שליחת הודעה בוואטסאפ">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>
+</a>
+
+<div class="cursor" id="cursor" aria-hidden="true">הגדלה</div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="תצוגת תמונה">
+  <img id="lbImg" alt="">
+  <span class="count" id="lbCount"></span>
+  <button class="x" type="button" aria-label="סגירה">×</button>
+  <button class="prev" type="button" aria-label="התמונה הקודמת">›</button>
+  <button class="next" type="button" aria-label="התמונה הבאה">‹</button>
+  <div class="cap" id="lbCap"></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<div class="doc" id="doc-accessibility" hidden role="dialog" aria-modal="true" aria-labelledby="t-acc"><div class="sheet">
+<button class="close" type="button" aria-label="סגירה">×</button>
+<h2 id="t-acc">הצהרת נגישות</h2><p class="upd">עודכנה לאחרונה: 28 בנובמבר 2026</p>
+<p>סיפורי שולחן רואה חשיבות בהנגשת האתר לכלל הגולשים, ובכלל זה לאנשים עם מוגבלות, ופועלת בהתאם לחוק שוויון זכויות לאנשים עם מוגבלות, התשנ"ח-1998, ולתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013.</p>
+<h3>רמת הנגישות</h3>
+<p>האתר הותאם במטרה לעמוד בדרישות התקן הישראלי ת"י 5568 ברמה AA, המבוסס על הנחיות WCAG 2.0.</p>
+<h3>מה עשינו באתר</h3>
+<ul><li>מבנה כותרות היררכי וסימון אזורים (ניווט, תוכן ראשי, כותרת תחתונה).</li><li>קישור "דילוג לתוכן הראשי" בתחילת העמוד.</li><li>תיאור טקסטואלי (alt) לתמונות התוכן.</li><li>תמיכה מלאה בניווט במקלדת עם סימון פוקוס ברור.</li><li>תפריט נגישות: הגדלת טקסט, ניגודיות גבוהה, הדגשת קישורים, גופן קריא ועצירת אנימציות.</li><li>כיבוד הגדרת "הפחתת תנועה" של מערכת ההפעלה.</li><li>טפסים עם תוויות, סימון שדות חובה והודעות שגיאה.</li><li>התאמה לתצוגה בטלפון, בטאבלט ובמחשב, ובמצב כהה.</li></ul>
+<h3>מגבלות ידועות</h3>
+<p>ייתכן שחלק מהתמונות כוללות טקסט מצולם (שלטים ומיתוג על השולחן) שאינו מוקרא במלואו. אם נתקלתם ברכיב שאינו נגיש, נשמח לדעת ולתקן.</p>
+<h3>הסדרי נגישות בשירות</h3>
+<p>השירות ניתן בבית הלקוח או במקום האירוע. ניתן לתאם את כל פרטי השירות בטלפון, בוואטסאפ או בהודעה כתובה, לפי הנוח לכם.</p>
+<h3>פנייה בנושא נגישות</h3>
+<p>לדיווח על בעיית נגישות או לבקשת מידע בפורמט נגיש, פנו אלינו בטלפון אושר <span dir="ltr">054-8104625</span> או זיוה <span dir="ltr">050-5613976</span>, או בוואטסאפ לאחד המספרים. נא לציין את תיאור הבעיה ואת העמוד שבו נתקלתם בה, ונטפל בפנייה בהקדם.</p>
+</div></div>
+
+<div class="doc" id="doc-privacy" hidden role="dialog" aria-modal="true" aria-labelledby="t-priv"><div class="sheet">
+<button class="close" type="button" aria-label="סגירה">×</button>
+<h2 id="t-priv">מדיניות פרטיות</h2><p class="upd">עודכנה לאחרונה: 28 בנובמבר 2026</p>
+<p>אנו מכבדים את פרטיותכם ופועלים בהתאם לחוק הגנת הפרטיות, התשמ"א-1981, והתקנות שהותקנו מכוחו.</p>
+<h3>איזה מידע נאסף</h3>
+<p>כשאתם ממלאים טופס פנייה באתר, הפרטים שמסרתם (שם, טלפון, אימייל אם מסרתם, סוג האירוע, תאריך, מספר מוזמנים, קונספט והערות) נשלחים לתיבת הדואר האלקטרוני של סיפורי שולחן באמצעות שירות העברת הטפסים FormSubmit. אם תבחרו לפנות בוואטסאפ או במייל, נקבל גם את המידע שבהודעה ואת פרטי השולח.</p>
+<h3>למה נשתמש במידע</h3>
+<ul><li>כדי לחזור אליכם, לבדוק זמינות ולהכין הצעה לאירוע.</li><li>כדי לתאם ולספק את השירות שהזמנתם.</li></ul>
+<p>לא נשלח אליכם דיוור או הודעות פרסומיות בלי הסכמה מפורשת נפרדת, ולא נמכור או נעביר את המידע לצדדים שלישיים, למעט אם נידרש לכך על פי דין.</p>
+<h3>שירותים של צדדים שלישיים</h3>
+<p>האתר טוען גופנים מ-Google Fonts וספריית אנימציה מ-cdnjs, טפסי הפנייה מועברים דרך FormSubmit ומגיעים לתיבת Gmail (Google), ופניות בוואטסאפ עוברות דרך Meta. שירותים אלה עשויים לקבל מידע טכני כמו כתובת IP, בהתאם למדיניות הפרטיות שלהם. אנו לא מפעילים באתר כלי מעקב, פרסום או סטטיסטיקה משלנו.</p>
+<h3>אבטחה ושמירת מידע</h3>
+<p>אנו נוקטים אמצעים סבירים לשמירה על המידע שמגיע אלינו, ושומרים אותו רק כל עוד הוא נדרש לטיפול בפנייה ולמתן השירות.</p>
+<h3>הזכויות שלכם</h3>
+<p>אתם רשאים לבקש לעיין במידע שנשמר עליכם, לתקן אותו או למחוק אותו. לפנייה: אושר <span dir="ltr">054-8104625</span> או זיוה <span dir="ltr">050-5613976</span>.</p>
+</div></div>
+
+<div class="doc" id="doc-terms" hidden role="dialog" aria-modal="true" aria-labelledby="t-terms"><div class="sheet">
+<button class="close" type="button" aria-label="סגירה">×</button>
+<h2 id="t-terms">תנאי שימוש וזכויות יוצרים</h2><p class="upd">עודכנו לאחרונה: 28 בנובמבר 2026</p>
+<p>השימוש באתר מהווה הסכמה לתנאים אלה. התנאים מנוסחים בלשון רבים ופונים לכל המגדרים.</p>
+<h3>מטרת האתר</h3>
+<p>האתר מציג את סגנונות העיצוב של סיפורי שולחן לצורכי השראה ומידע כללי. אין בתוכן האתר הצעה מחייבת. מחיר, היקף השירות, מועד ותנאי ביטול ייקבעו רק בהסכמה בכתב בין הצדדים.</p>
+<h3>התמונות והתוכן</h3>
+<p>התמונות ממחישות סגנונות וקונספטים. כל עיצוב מותאם אישית, ופריטים, צבעים וחומרים בפועל עשויים להשתנות בהתאם לזמינות, למקום האירוע ולתקציב.</p>
+<h3>קניין רוחני</h3>
+<p>הטקסטים, הקונספטים, השם והלוגו "סיפורי שולחן" ועיצוב האתר שייכים לסיפורי שולחן. אין להעתיק, לשכפל, להפיץ או לעשות בהם שימוש מסחרי ללא אישור מראש ובכתב. סימני מסחר ומוצרים של צדדים שלישיים המופיעים בתמונות שייכים לבעליהם.</p>
+<h3>הודעה על הפרת זכויות</h3>
+<p>אם לדעתכם תוכן כלשהו באתר פוגע בזכויות שלכם, פנו אלינו בטלפון <span dir="ltr">054-8104625</span> עם פרטי התוכן והזכות הנטענת. נבדוק את הפנייה בהקדם, ובמידת הצורך נסיר את התוכן.</p>
+<h3>אחריות</h3>
+<p>אנו פועלים כדי שהמידע באתר יהיה מדויק ועדכני, אך הוא מוצג כמות שהוא. סיפורי שולחן לא תישא באחריות לנזק שייגרם משימוש במידע באתר או מהסתמכות עליו, ככל שהדין מתיר זאת. קישורים לשירותים חיצוניים, כמו וואטסאפ, כפופים לתנאים של אותם שירותים.</p>
+<h3>דין וסמכות שיפוט</h3>
+<p>על תנאים אלה יחולו דיני מדינת ישראל, וסמכות השיפוט הבלעדית תהיה לבתי המשפט המוסמכים בישראל.</p>
+</div></div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var ALT={t16:"חנוכייה מפליז עם נרות תכלת ושלט נס גדול היה פה",t64:"שולחן חנוכה עם סופגניות, עוגה ונרות תכלת",t6:"שולחן חגיגי בתכלת וזהב עם חנוכייה קטנה",t72:"שולחן ראסטיק עם רימונים, תמרים ואגוזים בקעריות עץ",t36:"שולחן לבן עם צנצנת דבש ונרות לראש השנה",t18:"שולחן שבועות עם חציר, פרות מעץ ופלטת גבינות",t11:"בר מתוקים בשחור לבן עם כלי שחמט ושלט פורים מתוק",t81:"קיר משובץ שחמט עם כיתוב משתה ושמחה",t17:"בופה פורים על הלוח עם מפה משובצת",t66:"ראנר טואל כחול לבן עם זר פרחים וצלחות משובצות",t13:"ראנר כחול לבן עם מגשי מאפים",t20:"בראנץ' עם ראנר כחול לבן וצלחות גינגהם ורודות",t15:"שולחן בראנץ' בגן עם פרחים בגווני ורוד ותכלת",t8:"מפת פסים ורוד לבן עם זר ורדים וצלחות מוזהבות",t82:"עוגה ורודה ושלט מסגרת וינטג'",t84:"שולחן ארוך עם ראנר שיפון תכלת מעושן ונרות גבוהים",t92:"שולחן עם מפת פסים פשתן, נרות ורודים וצלחות ליברטי",t9:"שולחן שיק כפרי עם נרות ורודים בפמוטי זכוכית"};
+  var GALLERY=["t3","t5","t69","t14","t75","t10","t21","t22","t85","t73","t83","t4","t59","t29","t24","t26","t23","t25","t28","t30","t31","t32","t33","t34","t67"];
+  var GALT={t3:"שולחן ארוך עם נרות אפרסק וצלחות ורודות",t5:"אירוע בכחול לבן עם קשת פרחים",t69:"שלט ברוכים הבאים לעלייה לתורה בכחול ותכלת",t14:"בר מתוקים בתכלת עם עוגה ובלונים",t75:"שולחן מתוקים לבר מצווה בתכלת",t10:"סוכה עם פנסים מעוטרים בכחול וירוק",t21:"שולחן לימונים עם מפת פסים צהובה",t22:"שולחן לילך עם קומקום ונרות ורודים",t85:"שולחן בגווני לילך ותכלת",t73:"שולחן ערב בפסים שחור לבן",t83:"בראנץ' עם מפה משובצת כחולה ושלט וינטג'",t4:"ראנר פסים כחול לבן עם נרות כחולים",t59:"עוגת שכבות בפסטל עם פרחים",t29:"עוגה ורודה ומוזהבת עם נרות",t24:"עוגה טבעית עם פרחי מאכל ומפה בפסים ירוקים",t26:"ראנר ורוד עם נרות פסטל וצלחות Happy Birthday",t23:"יום הולדת עם חד קרן ופמוטי זהב",t25:"יום הולדת בפסים אדומים עם עוגת דובדבנים",t28:"יום הולדת בלרינות",t30:"יום הולדת גלידה עם משאית גלידה",t31:"יום הולדת ג'ונגל",t32:"יום הולדת ימי עם סירות",t33:"שולחן ורוד עם סרטים בפסים שחור לבן",t34:"עוגה על רגל ורודה עם מקרונים",t67:"זר פיוני ורודות ופמוטי זהב"};
+  var DIM={"t13":[647,1400],"t36":[649,1400],"t32":[653,1400],"t64":[664,1400],"t11":[667,1400],"t31":[654,1400],"t59":[647,1400],"t29":[647,1400],"t30":[647,1400],"t23":[653,1400],"t18":[659,1400],"t82":[647,1400],"t72":[647,1400],"t24":[647,1400],"t92":[690,1400],"t5":[647,1400],"t4":[667,1400],"t16":[647,1400],"t9":[647,1400],"t15":[648,1400],"t73":[647,1400],"t28":[647,1400],"t3":[649,1400],"t66":[647,1400],"t14":[667,1400],"t22":[679,1400],"t17":[739,1345],"t69":[647,1400],"t10":[647,1400],"t85":[647,1400],"t8":[647,1400],"t21":[664,1400],"t81":[681,1400],"t84":[647,1400],"t6":[647,1400],"t67":[671,1400],"t20":[647,1400],"t34":[647,1400],"t26":[656,1400],"t33":[647,1400],"t25":[649,1400],"t75":[647,1400],"t83":[678,1400]};
+  var all=[];
+  function add(id,alt){all.push({src:"img/"+id+".jpg",alt:alt});return all.length-1}
+  function mk(id,alt,i,cap){var b=document.createElement("button");b.type="button";b.className="ph";b.setAttribute("aria-label","הגדלת תמונה: "+alt);var im=document.createElement("img");im.src="img/"+id+".jpg";if(DIM[id]){im.width=DIM[id][0];im.height=DIM[id][1];if(cap)im.style.aspectRatio=DIM[id][0]+"/"+DIM[id][1]}im.alt=alt;im.loading="lazy";im.decoding="async";b.appendChild(im);if(cap){var c=document.createElement("span");c.className="cap";c.textContent=alt;b.appendChild(c)}b.addEventListener("click",function(){open(i)});return b}
+  document.querySelectorAll("[data-imgs]").forEach(function(el){
+    var title=el.parentNode.querySelector("h3").textContent;
+    el.getAttribute("data-imgs").split("|").forEach(function(id){var a=ALT[id]||title;var i=add(id,a);el.appendChild(mk(id,a,i))});
+  });
+  var g=document.getElementById("grid");
+  GALLERY.forEach(function(id){var a=GALT[id]||"";var i=add(id,a);g.appendChild(mk(id,a,i,true))});
+
+  /* lightbox */
+  var lb=document.getElementById("lb"),li=document.getElementById("lbImg"),lc=document.getElementById("lbCap"),ln=document.getElementById("lbCount"),cur=0,last=null;
+  function show(i){cur=(i+all.length)%all.length;li.src=all[cur].src;li.alt=all[cur].alt;lc.textContent=all[cur].alt;ln.textContent=(cur+1)+" / "+all.length;li.style.animation="none";li.offsetHeight;li.style.animation=""}
+  function open(i){last=document.activeElement;show(i);lb.hidden=false;document.body.style.overflow="hidden";lb.querySelector(".x").focus()}
+  function close(){lb.hidden=true;document.body.style.overflow="";if(last)last.focus()}
+  lb.querySelector(".x").addEventListener("click",close);
+  lb.querySelector(".prev").addEventListener("click",function(){show(cur-1)});
+  lb.querySelector(".next").addEventListener("click",function(){show(cur+1)});
+  lb.addEventListener("click",function(e){if(e.target===lb)close()});
+  document.addEventListener("keydown",function(e){if(lb.hidden)return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")show(cur+1);if(e.key==="ArrowRight")show(cur-1)});
+  var sx=null;lb.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener("touchend",function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(dx>0?cur+1:cur-1);sx=null});
+
+  /* copy */
+  var t=document.getElementById("toast"),tt;
+  function toast(m){t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true},1800)}
+  document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-copy");try{navigator.clipboard.writeText(v).then(function(){toast("המספר "+v+" הועתק")},function(){sel(b)})}catch(e){sel(b)}})});
+  function sel(b){var n=b.closest(".phone").querySelector(".num");var r=document.createRange();r.selectNodeContents(n);var s=getSelection();s.removeAllRanges();s.addRange(r);toast("המספר מסומן, אפשר להעתיק")}
+
+
+  /* chapter CTAs -> prefill lead form */
+  document.querySelectorAll(".ch").forEach(function(ch){
+    var title=ch.querySelector("h3").textContent;
+    var a=document.createElement("a");a.className="ch-cta";a.href="tel:+972548104625";a.setAttribute("aria-label","אני רוצה שולחן כזה: חיוג לאושר 054-8104625");a.setAttribute("data-cta",title);a.innerHTML="אני רוצה שולחן כזה <span aria-hidden=\"true\">←</span>";
+    
+    ch.querySelector(".ch-text").appendChild(a);
+  });
+
+  /* lead forms -> email (FormSubmit), with email/WhatsApp fallback */
+  var ENDPOINT="https://formsubmit.co/ajax/oob720@gmail.com";
+  var LBL={name:"שם",phone:"טלפון",email:"אימייל",type:"סוג האירוע",date:"תאריך",guests:"מספר מוזמנים",concept:"קונספט",notes:"הערות"};
+  function updateLink(){}
+  function fmtDate(d){var p=d.split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:d}
+  function collect(f){var d={};f.querySelectorAll("input[name],select[name],textarea[name]").forEach(function(el){if(el.type==="checkbox"||el.name==="_honey")return;var x=el.value.trim();if(x)d[el.name]=el.name==="date"?fmtDate(x):x});return d}
+  function asText(d){var L=[];Object.keys(LBL).forEach(function(k){if(d[k])L.push(LBL[k]+": "+d[k])});return L.join("\n")}
+  function esc(x){return String(x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function setErr(el,bad){var e=el.parentNode.querySelector(".err");if(e)e.hidden=!bad;el.setAttribute("aria-invalid",String(bad))}
+  function validate(f){
+    var first=null;
+    var n=f.querySelector('[name="name"]'),ph=f.querySelector('[name="phone"]'),em=f.querySelector('[name="email"]'),c=f.querySelector('[name="consent"]');
+    var bn=!n.value.trim();setErr(n,bn);if(bn)first=n;
+    var digits=ph.value.replace(/[^\d+]/g,"").replace(/^\+972/,"0");var bp=!/^0\d{8,9}$/.test(digits);setErr(ph,bp);if(bp)first=first||ph;
+    if(em){var be=!!em.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim());setErr(em,be);if(be)first=first||em}
+    var ce=f.querySelector(".consent-err");ce.hidden=c.checked;c.setAttribute("aria-invalid",String(!c.checked));if(!c.checked)first=first||c;
+    if(first){first.focus();return false}return true;
+  }
+  function fallback(f,d){
+    var body="היי סיפורי שולחן, אשמח לקבל הצעה לאירוע.\n\n"+asText(d);
+    var mail="mailto:oob720@gmail.com?subject="+encodeURIComponent("פנייה מהאתר: "+(d.type||"אירוע")+" – "+(d.name||""))+"&body="+encodeURIComponent(body);
+    var wa="https://wa.me/972548104625?text="+encodeURIComponent(body);
+    f.querySelector(".out").innerHTML='<div class="result"><h4>עוד לחיצה אחת ונקבל את הפנייה</h4><p>בתצוגה הזו השליחה האוטומטית חסומה. הפרטים שלכם כבר מוכנים, בחרו איך לשלוח:</p><div class="acts"><a class="btn" href="'+mail+'" target="_blank" rel="noopener">שליחה במייל</a><a class="btn wa" href="'+wa+'" target="_blank" rel="noopener">שליחה בוואטסאפ</a><a class="btn ghost" href="tel:+972548104625" data-cta>חיוג</a></div></div>';
+  }
+  function success(f,d){
+    var wa="https://wa.me/972548104625";
+    f.innerHTML='<div class="result ok" tabindex="-1"><h4>תודה'+(d.name?" "+esc(d.name):"")+'! הפנייה התקבלה</h4><p>הפרטים הגיעו אלינו ונחזור אליכם בהקדם. רוצים לדבר כבר עכשיו?</p><div class="acts"><a class="btn wa" href="'+wa+'" target="_blank" rel="noopener">וואטסאפ</a><a class="btn ghost" href="tel:+972548104625" data-cta>חייגו לאושר</a></div></div>';
+    f.querySelector(".result").focus();
+  }
+  document.querySelectorAll("form[data-lead]").forEach(function(f){
+    f.querySelectorAll("input,select,textarea").forEach(function(el){el.addEventListener(el.type==="checkbox"?"change":"input",function(){if(el.type==="checkbox"){if(el.checked)f.querySelector(".consent-err").hidden=true}else if(el.getAttribute("aria-invalid")==="true"){setErr(el,false)}})});
+    f.addEventListener("submit",function(e){
+      e.preventDefault();
+      if(!validate(f))return;
+      if(f.querySelector('[name="_honey"]').value)return;
+      var d=collect(f),btn=f.querySelector("button[type=submit]"),label=btn.textContent;
+      btn.disabled=true;btn.textContent="שולח...";f.querySelector(".out").innerHTML="";
+      var payload={_subject:"ליד חדש מהאתר – "+(d.type||"אירוע")+" – "+(d.name||""),_template:"table",_captcha:"false","מקור":f.getAttribute("data-lead")==="hero"?"טופס ראשי (ייעוץ קונספט)":"טופס הצעה מלא"};
+      Object.keys(LBL).forEach(function(k){if(d[k])payload[LBL[k]]=d[k]});
+      if(d.email)payload._replyto=d.email;
+      var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},12000);
+      fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload),signal:ctl.signal})
+        .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+        .then(function(x){clearTimeout(tm);if(x.ok&&String(x.j.success)==="true"){success(f,d)}else{throw new Error("not sent")}})
+        .catch(function(){clearTimeout(tm);btn.disabled=false;btn.textContent=label;fallback(f,d)});
+    });
+  });
+
+  /* legal docs + hash routing */
+  var openDoc=null,docLast=null;
+  function showDoc(name){var d=document.getElementById("doc-"+name);if(!d)return;if(openDoc&&openDoc!==d)openDoc.hidden=true;docLast=docLast||document.activeElement;d.hidden=false;openDoc=d;document.body.style.overflow="hidden";d.querySelector(".close").focus()}
+  function hideDoc(){if(!openDoc)return;openDoc.hidden=true;openDoc=null;document.body.style.overflow="";if(location.hash&&/^#(accessibility|privacy|terms)$/.test(location.hash)){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}if(docLast){docLast.focus();docLast=null}}
+  document.querySelectorAll("[data-doc]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();docLast=a;showDoc(a.getAttribute("data-doc"));try{history.replaceState(null,"","#"+a.getAttribute("data-doc"))}catch(_){}})});
+  document.querySelectorAll(".doc").forEach(function(d){d.querySelector(".close").addEventListener("click",hideDoc);d.addEventListener("click",function(e){if(e.target===d)hideDoc()})});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(openDoc)hideDoc();else if(!panel.hidden)togglePanel(false)}});
+  function route(){var h=location.hash.slice(1);if(/^(accessibility|privacy|terms)$/.test(h))showDoc(h)}
+  addEventListener("hashchange",route);route();
+
+  /* accessibility panel */
+  var root=document.documentElement,panel=document.getElementById("a11yPanel"),abtn=document.getElementById("a11yBtn");
+  var st={scale:100,cls:[]};
+  try{var sv=JSON.parse(localStorage.getItem("st-a11y")||"null");if(sv)st=sv}catch(e){}
+  function save(){try{localStorage.setItem("st-a11y",JSON.stringify(st))}catch(e){}}
+  function apply(){root.style.fontSize=st.scale===100?"":st.scale+"%";["a11y-contrast","a11y-links","a11y-font","a11y-noanim"].forEach(function(c){var on=st.cls.indexOf(c)>-1;root.classList.toggle(c,on);var b=panel.querySelector('[data-t="'+c+'"]');if(b)b.setAttribute("aria-pressed",String(on))})}
+  function togglePanel(open){panel.hidden=!open;abtn.setAttribute("aria-expanded",String(open));if(open)panel.querySelector("button").focus()}
+  abtn.addEventListener("click",function(){togglePanel(panel.hidden)});
+  panel.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+    var a=b.getAttribute("data-a"),t=b.getAttribute("data-t");
+    if(a==="bigger")st.scale=Math.min(150,st.scale+10);
+    if(a==="smaller")st.scale=Math.max(90,st.scale-10);
+    if(a==="reset"){st={scale:100,cls:[]};startAnim()}
+    if(t){var i=st.cls.indexOf(t);if(i>-1)st.cls.splice(i,1);else st.cls.push(t);if(t==="a11y-noanim"){if(i>-1)startAnim();else stopAnim()}}
+    apply();save();if(window.ScrollTrigger)ScrollTrigger.refresh();
+  });
+  apply();
+
+
+
+  /* every CTA -> phones at the end, carrying the chosen concept into WhatsApp */
+  var picked=document.getElementById("picked"),phones=document.querySelector(".phones");
+  var WA={"972548104625":1,"972505613976":1};
+  function setWa(concept){
+    var t=concept?"היי סיפורי שולחן, ראיתי באתר את הקונספט \""+concept+"\" ואשמח לשולחן כזה. אפשר פרטים?":"היי סיפורי שולחן, הגעתי מהאתר ואשמח לפרטים על עיצוב שולחן.";
+    phones.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(a){var n=a.getAttribute("href").split("?")[0].split("/").pop();if(WA[n])a.href="https://wa.me/"+n+"?text="+encodeURIComponent(t)});
+  }
+  setWa("");
+  document.addEventListener("click",function(e){
+    var a=e.target.closest("a[data-cta]");if(!a)return;
+    var c=a.getAttribute("data-cta");
+    if(c){picked.textContent="בחרתם: "+c+". התקשרו או שלחו וואטסאפ ונבנה לכם שולחן כזה";picked.hidden=false;setWa(c)}
+    phones.classList.remove("flash");setTimeout(function(){phones.classList.add("flash")},700);
+  });
+
+  /* header: dropdown, drawer, scrollspy, to-top */
+  var hs=document.querySelector(".has-sub"),hb=hs.querySelector("button");
+  hb.addEventListener("click",function(){var o=!hs.classList.contains("open");hs.classList.toggle("open",o);hb.setAttribute("aria-expanded",String(o))});
+  document.addEventListener("click",function(e){if(!hs.contains(e.target)){hs.classList.remove("open");hb.setAttribute("aria-expanded","false")}});
+  hs.addEventListener("mouseleave",function(){hs.classList.remove("hush")});
+  hs.querySelectorAll(".sub a").forEach(function(a){a.addEventListener("click",function(){hs.classList.remove("open");hs.classList.add("hush");hb.setAttribute("aria-expanded","false");a.blur()})});
+  var dr=document.getElementById("drawer"),bg=document.getElementById("drawerBg"),bu=document.getElementById("burger");
+  function drawer(o){
+    if(o){bg.hidden=false;dr.removeAttribute("inert");requestAnimationFrame(function(){bg.classList.add("on");dr.classList.add("on")});document.body.style.overflow="hidden";setTimeout(function(){dr.querySelector(".x").focus()},50)}
+    else{bg.classList.remove("on");dr.classList.remove("on");dr.setAttribute("inert","");document.body.style.overflow="";setTimeout(function(){bg.hidden=true},350);bu.focus({preventScroll:true})}
+    dr.setAttribute("aria-hidden",String(!o));bu.setAttribute("aria-expanded",String(o));
+  }
+  bu.addEventListener("click",function(){drawer(true)});
+  dr.querySelector(".x").addEventListener("click",function(){drawer(false)});
+  bg.addEventListener("click",function(){drawer(false)});
+  dr.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){if(dr.classList.contains("on"))drawer(false)})});
+  dr.querySelectorAll(".acc").forEach(function(b){b.addEventListener("click",function(){var o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",String(o));document.getElementById(b.getAttribute("aria-controls")).hidden=!o})});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(dr.classList.contains("on"))drawer(false);if(hs.contains(document.activeElement)){hs.classList.add("hush");hb.focus()}hs.classList.remove("open");hb.setAttribute("aria-expanded","false")}});
+  document.getElementById("toTop").addEventListener("click",function(){scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});document.querySelector(".brand").focus({preventScroll:true})});
+  document.querySelectorAll('a[href="#top"]').forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}})});
+  var spy=[].slice.call(document.querySelectorAll(".menu a[data-spy]"));
+  function onSpy(){var y=scrollY+140,cur="top";spy.forEach(function(a){var id=a.getAttribute("data-spy");var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top+scrollY<=y)cur=id});
+    var inConcepts=["chagim","boutique"].some(function(id){var el=document.getElementById(id);var r=el.getBoundingClientRect();return r.top<140&&r.bottom>140});
+    spy.forEach(function(a){a.classList.toggle("active",!inConcepts&&a.getAttribute("data-spy")===cur)});hb.classList.toggle("active",inConcepts);hb.style.color=inConcepts?"var(--rose)":""}
+  addEventListener("scroll",onSpy,{passive:true});onSpy();
+
+  /* nav state */
+  var nav=document.getElementById("nav");
+  function onScroll(){nav.classList.toggle("solid",scrollY>30)}
+  addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+  /* foreword words */
+  var say=document.getElementById("say");
+  (function split(node){Array.prototype.slice.call(node.childNodes).forEach(function(n){if(n.nodeType===3){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p))}else{var s=document.createElement("span");s.className="wd";s.textContent=p;f.appendChild(s)}});node.replaceChild(f,n)}else if(n.nodeType===1){split(n)}})})(say);
+
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ctx=null;
+  function stopAnim(){if(ctx){ctx.revert();ctx=null}}
+  function startAnim(){
+  if(ctx||!window.gsap||reduce||st.cls.indexOf("a11y-noanim")>-1)return;
+  gsap.registerPlugin(ScrollTrigger);
+  ctx=gsap.context(function(){
+
+  /* hero entrance */
+  var tl=gsap.timeline({defaults:{ease:"expo.out"}});
+  tl.from("#h1 .w>span",{yPercent:110,duration:1.4,stagger:.12})
+    .from(".hero .h-in",{y:24,opacity:0,duration:1.1,stagger:.08},"-=1.1")
+    .from("#fan .f2",{y:80,opacity:0,scale:.92,duration:1.4},0.1)
+    .from("#fan .f1",{x:120,rotation:0,opacity:0,duration:1.5},0.35)
+    .from("#fan .f3",{x:-120,rotation:0,opacity:0,duration:1.5},0.35);
+
+  /* hero parallax out */
+  gsap.to("#fan .f1",{yPercent:-12,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+  gsap.to("#fan .f3",{yPercent:-22,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+  gsap.to("#fan .f2 img",{scale:1.15,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+
+  /* progress */
+  gsap.to("#progress",{scaleX:1,ease:"none",scrollTrigger:{start:0,end:"max",scrub:.3}});
+
+  /* foreword reading light */
+  gsap.fromTo("#say .wd",{opacity:.16},{opacity:1,stagger:.05,ease:"none",scrollTrigger:{trigger:"#say",start:"top 82%",end:"bottom 45%",scrub:true}});
+
+  /* generic reveals */
+  gsap.utils.toArray(".rv").forEach(function(el){
+    gsap.from(el,{y:40,opacity:0,duration:1.2,ease:"expo.out",scrollTrigger:{trigger:el,start:"top 88%",once:true}});
+  });
+
+  /* chapters */
+  gsap.utils.toArray(".ch").forEach(function(ch){
+    var phs=ch.querySelectorAll(".ch-media .ph");
+    gsap.from(phs,{clipPath:"inset(100% 0 0 0)",duration:1.5,ease:"expo.inOut",stagger:.15,scrollTrigger:{trigger:ch,start:"top 80%",once:true}});
+    ch.querySelectorAll(".ch-media img").forEach(function(im){
+      gsap.fromTo(im,{yPercent:-6},{yPercent:6,ease:"none",scrollTrigger:{trigger:im.parentNode,start:"top bottom",end:"bottom top",scrub:true}});
+    });
+    gsap.from(ch.querySelectorAll(".ch-text > *"),{y:36,opacity:0,duration:1.1,ease:"expo.out",stagger:.08,scrollTrigger:{trigger:ch,start:"top 75%",once:true}});
+    gsap.fromTo(ch.querySelector(".bigl"),{yPercent:30},{yPercent:-30,ease:"none",scrollTrigger:{trigger:ch,start:"top bottom",end:"bottom top",scrub:true}});
+  });
+
+  /* album stagger */
+  ScrollTrigger.batch("#grid .ph",{start:"top 92%",once:true,onEnter:function(b){gsap.from(b,{y:50,opacity:0,duration:1,ease:"expo.out",stagger:.07})}});
+
+  /* custom cursor + magnetic buttons (fine pointers only) */
+  if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+    var c=document.getElementById("cursor");
+    var xTo=gsap.quickTo(c,"x",{duration:.45,ease:"power3"}),yTo=gsap.quickTo(c,"y",{duration:.45,ease:"power3"});
+    addEventListener("mousemove",function(e){xTo(e.clientX);yTo(e.clientY)});addEventListener("scroll",function(){gsap.to(c,{scale:0,duration:.2})},{passive:true});addEventListener("mousemove",function(e){var t=document.elementFromPoint(e.clientX,e.clientY);gsap.to(c,{scale:t&&t.closest(".ph")?1:0,duration:.3})},{passive:true});
+    document.querySelectorAll(".ph").forEach(function(p){
+      p.addEventListener("mouseenter",function(){gsap.to(c,{scale:1,duration:.4,ease:"expo.out"})});
+      p.addEventListener("mouseleave",function(){gsap.to(c,{scale:0,duration:.3})});
+    });
+    document.querySelectorAll(".mag").forEach(function(b){
+      b.addEventListener("mousemove",function(e){var r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35,duration:.5,ease:"power3"})});
+      b.addEventListener("mouseleave",function(){gsap.to(b,{x:0,y:0,duration:.8,ease:"elastic.out(1,.4)"})});
+    });
+  }
+  });
+  }
+  startAnim();
+  addEventListener("load",function(){if(window.ScrollTrigger)ScrollTrigger.refresh()});
+})();
+</script>
+
+</body>
+</html>
